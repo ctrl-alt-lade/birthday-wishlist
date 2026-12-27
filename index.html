@@ -24,7 +24,6 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     html { scroll-behavior: smooth; }
 
     body {
@@ -70,10 +69,7 @@
       box-shadow: 0 0 8px var(--cyan);
     }
 
-    .nav-links {
-      display: flex;
-      gap: 14px;
-    }
+    .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
 
     .nav-links a {
       color: var(--text);
@@ -85,10 +81,7 @@
       transition: border-color 0.2s, color 0.2s;
     }
 
-    .nav-links a:hover {
-      border-color: var(--orange);
-      color: var(--orange);
-    }
+    .nav-links a:hover { border-color: var(--orange); color: var(--orange); }
 
     /* Hero Section */
     .hero {
@@ -99,10 +92,7 @@
     }
 
     @media (min-width: 780px) {
-      .hero {
-        grid-template-columns: 1.25fr 0.95fr;
-        align-items: end;
-      }
+      .hero { grid-template-columns: 1.25fr 0.95fr; align-items: end; }
     }
 
     .tag {
@@ -125,12 +115,7 @@
     }
 
     h1 span { color: var(--orange); }
-
-    .hero-sub {
-      color: var(--muted);
-      font-size: 15px;
-      max-width: 520px;
-    }
+    .hero-sub { color: var(--muted); font-size: 15px; max-width: 520px; }
 
     /* Countdown Box */
     .countdown-box {
@@ -148,11 +133,7 @@
       margin-bottom: 12px;
     }
 
-    .countdown-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-    }
+    .countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 
     .cd-cell {
       background: var(--bg);
@@ -169,11 +150,7 @@
       display: block;
     }
 
-    .cd-unit {
-      font-size: 10px;
-      color: var(--muted);
-      letter-spacing: 0.08em;
-    }
+    .cd-unit { font-size: 10px; color: var(--muted); letter-spacing: 0.08em; }
 
     /* Cash Gift Card */
     .cash-card {
@@ -189,24 +166,11 @@
     }
 
     @media (min-width: 700px) {
-      .cash-card {
-        grid-template-columns: 1fr auto;
-        align-items: center;
-      }
+      .cash-card { grid-template-columns: 1fr auto; align-items: center; }
     }
 
-    .cash-title {
-      font-size: 12px;
-      color: var(--orange);
-      letter-spacing: 0.08em;
-      margin-bottom: 6px;
-    }
-
-    .cash-desc {
-      color: var(--muted);
-      font-size: 14px;
-      margin-bottom: 14px;
-    }
+    .cash-title { font-size: 12px; color: var(--orange); letter-spacing: 0.08em; margin-bottom: 6px; }
+    .cash-desc { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
 
     .bank-details {
       display: flex;
@@ -218,23 +182,9 @@
       border-radius: 4px;
     }
 
-    .bank-field small {
-      display: block;
-      font-size: 10px;
-      color: var(--muted);
-      letter-spacing: 0.06em;
-    }
-
-    .bank-field strong {
-      font-size: 14px;
-      color: var(--text);
-    }
-
-    .bank-field .acct-num {
-      color: var(--cyan);
-      font-size: 16px;
-      letter-spacing: 0.06em;
-    }
+    .bank-field small { display: block; font-size: 10px; color: var(--muted); letter-spacing: 0.06em; }
+    .bank-field strong { font-size: 14px; color: var(--text); }
+    .bank-field .acct-num { color: var(--cyan); font-size: 16px; letter-spacing: 0.06em; }
 
     .btn {
       display: inline-flex;
@@ -252,26 +202,10 @@
       transition: all 0.18s ease;
     }
 
-    .btn-primary {
-      background: var(--orange);
-      color: #121416;
-    }
-
-    .btn-primary:hover {
-      background: #ff7740;
-    }
-
-    .btn-outline {
-      background: transparent;
-      border-color: var(--border);
-      color: var(--text);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--cyan);
-      color: var(--cyan);
-    }
-
+    .btn-primary { background: var(--orange); color: #121416; }
+    .btn-primary:hover { background: #ff7740; }
+    .btn-outline { background: transparent; border-color: var(--border); color: var(--text); }
+    .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); }
     .btn-claimed {
       background: rgba(34, 197, 94, 0.12);
       border-color: rgba(34, 197, 94, 0.4);
@@ -289,30 +223,16 @@
       margin-bottom: 44px;
     }
 
-    .vault-header {
-      margin-bottom: 20px;
-    }
-
+    .vault-header { margin-bottom: 20px; }
     .vault-header .tag {
       color: var(--cyan);
       background: var(--cyan-dim);
       border-color: rgba(0, 240, 255, 0.35);
     }
+    .vault-header h2 { font-size: 24px; margin-bottom: 6px; }
+    .vault-header p { color: var(--muted); font-size: 14px; }
 
-    .vault-header h2 {
-      font-size: 24px;
-      margin-bottom: 6px;
-    }
-
-    .vault-header p {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .form-grid {
-      display: grid;
-      gap: 14px;
-    }
+    .form-grid { display: grid; gap: 14px; }
 
     label {
       display: block;
@@ -322,8 +242,7 @@
       margin-bottom: 6px;
     }
 
-    input[type="text"],
-    textarea {
+    input[type="text"], textarea {
       width: 100%;
       background: var(--bg);
       border: 1px solid var(--border);
@@ -336,15 +255,8 @@
       transition: border-color 0.2s;
     }
 
-    input[type="text"]:focus,
-    textarea:focus {
-      border-color: var(--cyan);
-    }
-
-    textarea {
-      min-height: 110px;
-      resize: vertical;
-    }
+    input[type="text"]:focus, textarea:focus { border-color: var(--cyan); }
+    textarea { min-height: 110px; resize: vertical; }
 
     .form-status {
       margin-top: 12px;
@@ -353,14 +265,12 @@
       padding: 10px 12px;
       border-radius: 4px;
     }
-
     .form-status.ok {
       display: block;
       background: rgba(34, 197, 94, 0.12);
       border: 1px solid rgba(34, 197, 94, 0.4);
       color: var(--success);
     }
-
     .form-status.err {
       display: block;
       background: rgba(255, 95, 31, 0.12);
@@ -378,15 +288,8 @@
       margin-bottom: 16px;
     }
 
-    .section-head h2 {
-      font-size: 20px;
-      letter-spacing: -0.01em;
-    }
-
-    .section-head span {
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .section-head h2 { font-size: 20px; letter-spacing: -0.01em; }
+    .section-head span { font-size: 12px; color: var(--muted); }
 
     .filters {
       display: flex;
@@ -396,7 +299,6 @@
       margin-bottom: 20px;
       scrollbar-width: none;
     }
-
     .filters::-webkit-scrollbar { display: none; }
 
     .filter-btn {
@@ -419,19 +321,9 @@
     }
 
     /* Wishlist Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    @media (min-width: 640px) {
-      .grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    @media (min-width: 960px) {
-      .grid { grid-template-columns: repeat(3, 1fr); }
-    }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 960px) { .grid { grid-template-columns: repeat(3, 1fr); } }
 
     .card {
       background: var(--surface);
@@ -441,23 +333,16 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
-      transition: border-color 0.2s, transform 0.15s;
+      gap: 14px;
+      transition: border-color 0.2s;
     }
 
-    .card:hover {
-      border-color: #3D4552;
-    }
-
+    .card:hover { border-color: #3D4552; }
     .card.dream {
       border-color: rgba(255, 95, 31, 0.45);
       background: linear-gradient(180deg, rgba(255, 95, 31, 0.06) 0%, var(--surface) 60%);
     }
-
-    .card.is-claimed {
-      opacity: 0.72;
-      border-color: rgba(34, 197, 94, 0.35);
-    }
+    .card.is-claimed { opacity: 0.72; border-color: rgba(34, 197, 94, 0.35); }
 
     .card-top {
       display: flex;
@@ -467,10 +352,7 @@
       margin-bottom: 10px;
     }
 
-    .item-id {
-      font-size: 11px;
-      color: var(--cyan);
-    }
+    .item-id { font-size: 11px; color: var(--muted); }
 
     .cat-pill {
       font-size: 10px;
@@ -487,15 +369,37 @@
       background: var(--orange-dim);
     }
 
-    .card h3 {
-      font-size: 17px;
-      line-height: 1.25;
-      margin-bottom: 6px;
+    .card h3 { font-size: 17px; line-height: 1.25; margin-bottom: 6px; }
+    .card-desc { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+
+    .options-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 10px 12px;
     }
 
-    .card p {
-      font-size: 13px;
-      color: var(--muted);
+    .options-label {
+      font-size: 10px;
+      color: var(--cyan);
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .options-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12.5px;
+      color: #D0D7DE;
+    }
+
+    .options-list li::before {
+      content: "› ";
+      color: var(--orange);
+      font-weight: 700;
     }
 
     .card-foot {
@@ -507,9 +411,10 @@
       border-top: 1px dashed var(--border);
     }
 
-    .tier-note {
-      font-size: 11px;
-      color: var(--muted);
+    .price-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--cyan);
     }
 
     /* Claim Modal */
@@ -524,7 +429,6 @@
       padding: 16px;
       z-index: 100;
     }
-
     .modal-backdrop.open { display: flex; }
 
     .modal {
@@ -575,7 +479,6 @@
       color: var(--muted);
       cursor: pointer;
     }
-
     .checkbox-row input { accent-color: var(--orange); }
 
     footer {
@@ -707,7 +610,7 @@
           <input type="text" id="claimer-name" placeholder="Who's got this one?" required />
         </div>
         <div>
-          <label class="mono" for="claimer-note">OPTIONAL NOTE (SIZE / COLOR / ETA)</label>
+          <label class="mono" for="claimer-note">OPTIONAL NOTE (OPTION CHOSEN / ETA)</label>
           <input type="text" id="claimer-note" placeholder="e.g. Got you covered, arriving next week!" />
         </div>
         <label class="checkbox-row">
@@ -722,27 +625,28 @@
 
   <script>
     // =========================================================================
-    // 1. EDIT YOUR DETAILS HERE (Takes 30 seconds on your phone)
+    // 1. EDIT YOUR DETAILS HERE
     // =========================================================================
     const CONFIG = {
-      web3formsKey: "268efb27-b4ad-40bf-bd71-2ad17442a7f1", // Get free key at web3forms.com
-      bankName: "WEMA",                      // Replace with your bank
-      accountNumber: "0431416500",                           // Replace with your account number
+      web3formsKey: "268efb27-b4ad-40bf-bd71-2ad17442a7f1",
+      bankName: "WEMA",
+      accountNumber: "0431416500",
       accountName: "OLUWADEMILADE FAMINU",
-      birthdayISO: "2027-01-01T00:00:00+01:00"               // Jan 1, 2027 (WAT)
+      birthdayISO: "2027-01-01T00:00:00+01:00"
     };
 
     // =========================================================================
-    // 2. WISHLIST ITEMS (Flip claimed: true if you want to lock an item globally)
+    // 2. WISHLIST ITEMS (Generic Name + Description + Specific Options + Est. Price)
     // =========================================================================
     const ITEMS = [
       // DREAM TIER
       {
         id: "01",
         category: "DREAM TIER",
-        title: "14-inch MacBook Pro (32GB RAM / 1TB SSD)",
-        desc: "The ultimate mobile workstation for 4K DaVinci Resolve timelines, CAD assemblies, and code.",
-        tier: "Dream Tier",
+        title: "MacBook Pro Laptop",
+        desc: "The ultimate portable workstation for 4K video editing, 3D CAD modeling, and coding.",
+        options: ["14-inch MacBook Pro (32GB RAM, 1TB SSD)"],
+        price: "₦3.1M+",
         dream: true,
         claimed: false
       },
@@ -751,175 +655,232 @@
       {
         id: "02",
         category: "CREATOR & AUDIO",
-        title: "Wireless Mic System (DJI Mic 3 or RØDE Wireless PRO)",
-        desc: "Dual-transmitter wireless lav kit with 32-bit float internal backup recording and charging case.",
-        tier: "Pro Audio",
+        title: "Wireless Clip-On Microphone",
+        desc: "For clean, crisp voice audio when filming reels, interviews, and tech videos.",
+        options: ["DJI Mic 3", "RØDE Wireless PRO", "Budget Dual Wireless Lav Kit (w/ charging case)"],
+        price: "₦15k – ₦450k",
         claimed: false
       },
       {
         id: "03",
         category: "CREATOR & AUDIO",
-        title: "DJI Osmo Pocket 3 (Creator Combo)",
-        desc: "Pocket 1-inch sensor gimbal camera for crisp reels and b-roll (or Sony ZV-E10 II / FX30).",
-        tier: "Dream Camera",
+        title: "Compact Video Camera",
+        desc: "Pocket gimbal or mirrorless camera for smooth b-roll and content creation.",
+        options: ["DJI Osmo Pocket 3 (Creator Combo)", "Sony ZV-E10 II", "Sony FX30"],
+        price: "₦950k – ₦2.5M",
         claimed: false
       },
       {
         id: "04",
         category: "CREATOR & AUDIO",
-        title: "Pro RGB / Bi-Color Video Lighting",
-        desc: "Aputure MC Pro or Amaran Ace 25c for run-and-gun color accents, or Amaran 60x S / 100d S for desk shoots.",
-        tier: "Lighting",
+        title: "Portable Video Light",
+        desc: "Compact RGB or studio LED light for indoor talking-head videos and color accents.",
+        options: ["Ulanzi VL49 RGB (Pocket)", "Aputure MC Pro / Amaran Ace 25c", "Amaran 60x S / 100d S"],
+        price: "₦25k – ₦300k",
         claimed: false
       },
       {
         id: "05",
         category: "CREATOR & AUDIO",
-        title: "ANC Wireless Earbuds",
-        desc: "AirPods Pro, Sony WF-1000XM5, Soundcore Liberty 4 Pro, or Soundcore R50i NC (Blue).",
-        tier: "Audio",
+        title: "Noise-Canceling Wireless Earbuds",
+        desc: "Everyday wireless earbuds for music, calls, and blocking out noise while studying.",
+        options: ["Soundcore R50i NC (Blue)", "Soundcore Liberty 4 Pro", "AirPods Pro / Sony WF-1000XM5"],
+        price: "₦45k – ₦350k",
         claimed: false
       },
       {
         id: "06",
         category: "CREATOR & AUDIO",
-        title: "Studio Headphones or Wired IEMs",
-        desc: "Audio-Technica ATH-M50x or audiophile IEMs (Truthear Hexa / Moondrop Aria 2) for clean editing & sound design.",
-        tier: "Monitoring",
+        title: "Wired Editing Headphones / IEMs",
+        desc: "Accurate wired audio for video editing, sound design, and mixing without lag.",
+        options: ["Truthear Hexa (IEM)", "Moondrop Aria 2 (IEM)", "Audio-Technica ATH-M50x"],
+        price: "₦40k – ₦250k",
         claimed: false
       },
       {
         id: "07",
         category: "CREATOR & AUDIO",
-        title: "Samsung T7 Shield 2TB Portable SSD",
-        desc: "Rugged, high-speed external SSD for editing directly off drive and backing up raw footage.",
-        tier: "Storage",
+        title: "Portable External SSD",
+        desc: "Fast, rugged external storage for backing up raw video footage and project files.",
+        options: ["Samsung T7 Shield (1TB or 2TB)", "SanDisk Extreme Portable SSD"],
+        price: "₦140k – ₦320k",
         claimed: false
       },
       {
         id: "08",
         category: "CREATOR & AUDIO",
-        title: "Travel Tripod, Clip-On Variable ND & DAC Adapter",
-        desc: "Carbon fiber tripod (Ulanzi Zero Y), variable ND filter for outdoor shoots, and Lightning/USB-C 3.5mm adapter.",
-        tier: "Rig Essentials",
+        title: "Travel Phone Tripod",
+        desc: "Sturdy, lightweight tripod for solo filming and stable outdoor shots.",
+        options: ["Ulanzi Zero Y (Carbon Fiber)", "Tall Aluminum Tripod + Metal Phone Clamp"],
+        price: "₦25k – ₦180k",
+        claimed: false
+      },
+      {
+        id: "09",
+        category: "CREATOR & AUDIO",
+        title: "Phone Camera ND Filter & Audio Adapter",
+        desc: "Small filming essentials: ND filter for bright sunlight + 3.5mm audio dongle.",
+        options: ["52mm Clip-On Variable ND Filter", "Lightning / USB-C to 3.5mm AUX Adapter"],
+        price: "₦10k – ₦45k",
         claimed: false
       },
 
       // VOLLEYBALL
       {
-        id: "09",
-        category: "VOLLEYBALL",
-        title: "Volleyball Gear Duffel Bag",
-        desc: "Spacious sports duffel with ventilated shoe & dry-wet separation (Nike Brasilia or sleek black/spider duffel).",
-        tier: "Court Carry",
-        claimed: false
-      },
-      {
         id: "10",
         category: "VOLLEYBALL",
-        title: "Official / Outdoor Volleyball",
-        desc: "Mikasa V200W match ball, or durable outdoor-ready composite Mikasa V300W / BV550C.",
-        tier: "Match Gear",
+        title: "Volleyball Gear Duffel Bag",
+        desc: "Spacious sports bag with a separate shoe / wet-dry compartment for court days.",
+        options: ["Nike Brasilia Duffel", "Black Dry-Wet Separation Fitness Duffel", "Black & Red Spider Duffel"],
+        price: "₦15k – ₦65k",
         claimed: false
       },
       {
         id: "11",
         category: "VOLLEYBALL",
-        title: "Outdoor Basketball Shoes (EU Size 45)",
-        desc: "High-traction, thick-outsole picks for outdoor courts: Nike KD 18, Jordan Luka .77, or New Balance TWO WXY V5.",
-        tier: "Footwear // 45",
+        title: "Volleyball",
+        desc: "Durable match or outdoor-ready ball for training sessions.",
+        options: ["Mikasa V200W (Official Match)", "Mikasa V300W", "Mikasa BV550C (Outdoor Composite)"],
+        price: "₦35k – ₦120k",
         claimed: false
       },
       {
         id: "12",
         category: "VOLLEYBALL",
-        title: "Volleyball Jersey Kits",
-        desc: "Matching jersey & shorts sets — pro national team kits (Japan/Brazil) or clean custom-numbered sets.",
-        tier: "Apparel",
+        title: "Outdoor Court / Basketball Shoes (Size 45)",
+        desc: "High-traction, thick-outsole shoes built for jumping on outdoor courts.",
+        options: ["Nike KD 18 (EU 45)", "Jordan Luka .77 (EU 45)", "New Balance TWO WXY V5 (EU 45)"],
+        price: "₦90k – ₦260k",
         claimed: false
       },
       {
         id: "13",
         category: "VOLLEYBALL",
-        title: "Court & Conditioning Extras",
-        desc: "Weighted/speed jump rope for vertical jump training, wrist support wraps, and a V200W keychain.",
-        tier: "Training",
+        title: "Volleyball Jersey Kit",
+        desc: "Matching breathable jersey and shorts set for games and practice.",
+        options: ["Japan or Brazil National Team Kit", "Clean Custom-Numbered Jersey Set"],
+        price: "₦18k – ₦45k",
+        claimed: false
+      },
+      {
+        id: "14",
+        category: "VOLLEYBALL",
+        title: "Jump Rope & Wrist Support Wraps",
+        desc: "Conditioning gear for vertical jump training and protecting wrists during heavy sets.",
+        options: ["Weighted / Speed Jump Rope", "Athletic Wrist Support Wraps"],
+        price: "₦8k – ₦25k",
         claimed: false
       },
 
-      // ENGINEERING & DESK
-      {
-        id: "14",
-        category: "ENGINEERING",
-        title: "Precision Electric Screwdriver Kit",
-        desc: "Motorized driver set like HOTO / Fanttik E1 Max, or a 46-in-1 / 115-in-1 magnetic precision repair kit.",
-        tier: "Workbench",
-        claimed: false
-      },
+      // ENGINEERING
       {
         id: "15",
         category: "ENGINEERING",
-        title: "USB-C Portable Soldering Iron",
-        desc: "Pinecil V2 or TS101 — runs off a PD power bank for untethered electronics prototyping.",
-        tier: "Hardware",
+        title: "Electric Precision Screwdriver Kit",
+        desc: "Motorized magnetic screwdriver set for electronics, laptops, and hardware builds.",
+        options: ["46-in-1 Electric Screwdriver Set", "HOTO Electric Precision Driver", "Fanttik E1 Max"],
+        price: "₦30k – ₦95k",
         claimed: false
       },
       {
         id: "16",
         category: "ENGINEERING",
-        title: "Digital Vernier Caliper (150mm Stainless)",
-        desc: "For dialing in exact tolerances on physical enclosures and 3D-printed parts.",
-        tier: "Precision",
+        title: "Portable USB-C Soldering Iron",
+        desc: "Compact soldering iron that runs off a power bank for untethered electronics work.",
+        options: ["Pinecil V2", "Miniware TS101"],
+        price: "₦45k – ₦110k",
         claimed: false
       },
       {
         id: "17",
         category: "ENGINEERING",
-        title: "Drafting & Desk Kit",
-        desc: "Pentel GraphGear 1000 mechanical pencil, heavyweight A3 sketchpad, black mesh pencil case & spinning pens.",
-        tier: "Analog Desk",
+        title: "Digital Vernier Caliper (150mm)",
+        desc: "Precision measuring tool for getting exact dimensions on 3D prints and hardware.",
+        options: ["150mm Stainless Steel Digital Caliper"],
+        price: "₦15k – ₦35k",
         claimed: false
       },
-
-      // STYLE & COLLECTIBLES
       {
         id: "18",
-        category: "STYLE & DESK",
-        title: "Vintage Steel Watch & Eyewear",
-        desc: "Silvery shell-blue dial steel watch, retro small-frame sunglasses set, or photochromic black-to-gray glasses.",
-        tier: "Accessories",
+        category: "ENGINEERING",
+        title: "Mechanical Drafting Pencil & A3 Sketchpad",
+        desc: "For screen-free technical drawing, orthographic sketches, and perspective art.",
+        options: ["Pentel GraphGear 1000 (0.5mm / 0.7mm)", "Heavyweight A3 Sketchpad"],
+        price: "₦12k – ₦30k",
         claimed: false
       },
       {
         id: "19",
-        category: "STYLE & DESK",
-        title: "Crossbody Bag, Y2K Belt & Embroidered Tie",
-        desc: "Structured black PU crossbody bag, 120cm hollow-buckle punk belt, and vintage embroidered woven tie.",
-        tier: "Apparel",
+        category: "ENGINEERING",
+        title: "Mesh Pencil Case & Spinning Pens",
+        desc: "Minimalist desk organization and weighted pens for fidgeting while studying.",
+        options: ["Black Double-Layer Mesh Pencil Case", "3pcs Weighted Spinning Pens"],
+        price: "₦5k – ₦12k",
         claimed: false
       },
+
+      // STYLE & DESK
       {
         id: "20",
         category: "STYLE & DESK",
-        title: "Layered Necklaces & Silver Rings",
-        desc: "Y2K star/stone beaded necklaces, retro cross/star pendant, and antique silver star statement rings.",
-        tier: "Jewelry",
+        title: "Vintage Steel Watch",
+        desc: "Clean silver metal wristwatch with a blue or classic dial for everyday wear.",
+        options: ["Vintage Millennium Steel Watch (Silvery Shell Blue)", "Classic Silver Casio / Seiko"],
+        price: "₦25k – ₦85k",
         claimed: false
       },
       {
         id: "21",
         category: "STYLE & DESK",
-        title: "Refillable Travel Fragrance Atomizer",
-        desc: "Sleek pocket-sized atomizer for carrying signature scents in a laptop or sports bag.",
-        tier: "Everyday Carry",
+        title: "Sunglasses / Photochromic Glasses",
+        desc: "Stylish everyday frames for sunny days and outdoor shoots.",
+        options: ["Retro Small-Frame Sunglasses Set", "Black-to-Gray Photochromic Glasses"],
+        price: "₦6k – ₦20k",
         claimed: false
       },
       {
         id: "22",
         category: "STYLE & DESK",
-        title: "3D Metal Puzzles & Desk Fidgets",
-        desc: "F-16 Fighter Jet & RAH-66 Helicopter metal models, Ace of Spades keychain, magnetic speedcube, vintage blue stickers.",
-        tier: "Collectibles",
+        title: "Black Crossbody Bag",
+        desc: "Compact everyday shoulder bag for carrying phone, wallet, and small essentials.",
+        options: ["Structured Black PU Crossbody Phone Bag"],
+        price: "₦10k – ₦25k",
+        claimed: false
+      },
+      {
+        id: "23",
+        category: "STYLE & DESK",
+        title: "Statement Belt or Embroidered Tie",
+        desc: "Standout wardrobe accents for both streetwear and dressed-up outfits.",
+        options: ["Y2K Hollow-Buckle Black Belt (120cm)", "Vintage Embroidered Woven Tie"],
+        price: "₦6k – ₦18k",
+        claimed: false
+      },
+      {
+        id: "24",
+        category: "STYLE & DESK",
+        title: "Necklaces & Silver Rings",
+        desc: "Layered accessories to elevate casual outfits.",
+        options: ["Y2K Star / Stone Beaded Necklaces", "Retro Cross / Star Pendant", "Antique Silver Star Rings Set"],
+        price: "₦4k – ₦15k",
+        claimed: false
+      },
+      {
+        id: "25",
+        category: "STYLE & DESK",
+        title: "Travel Fragrance Atomizer",
+        desc: "Pocket-sized refillable spray bottle for carrying perfume in a laptop or gym bag.",
+        options: ["5ml–10ml Matte Black or Silver Refillable Atomizer"],
+        price: "₦3k – ₦10k",
+        claimed: false
+      },
+      {
+        id: "26",
+        category: "STYLE & DESK",
+        title: "3D Metal Puzzles & Desk Collectibles",
+        desc: "Cool desk builds, fidgets, and bag keychains.",
+        options: ["F-16 Jet / RAH-66 Helicopter 3D Metal Puzzle", "Magnetic Speedcube", "Volleyball / Ace of Spades Keychain"],
+        price: "₦4k – ₦15k",
         claimed: false
       }
     ];
@@ -1012,6 +973,8 @@
       grid.innerHTML = visible.map(item => {
         const claimedByMe = localClaims.includes(item.id);
         const isClaimed = item.claimed || claimedByMe;
+        const optionsHtml = item.options.map(opt => `<li>${opt}</li>`).join("");
+
         return `
           <article class="card ${item.dream ? "dream" : ""} ${isClaimed ? "is-claimed" : ""}">
             <div>
@@ -1020,10 +983,14 @@
                 <span class="cat-pill">${item.category}</span>
               </div>
               <h3>${item.title}</h3>
-              <p>${item.desc}</p>
+              <p class="card-desc">${item.desc}</p>
+              <div class="options-box">
+                <span class="options-label mono">SPECIFIC OPTIONS</span>
+                <ul class="options-list">${optionsHtml}</ul>
+              </div>
             </div>
             <div class="card-foot">
-              <span class="tier-note mono">${item.tier}</span>
+              <span class="price-tag mono">EST. ${item.price}</span>
               ${isClaimed
                 ? `<button class="btn btn-claimed" disabled>${claimedByMe ? "CLAIMED BY YOU ✓" : "CLAIMED ✓"}</button>`
                 : `<button class="btn btn-outline claim-trigger" data-id="${item.id}" type="button">CLAIM ITEM</button>`
