@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DML // JAN 01 WISHLIST</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #121416;
+      --surface: #181B1F;
+      --surface-2: #1F2329;
+      --border: #2B3038;
+      --orange: #FF5F1F;
+      --orange-dim: rgba(255, 95, 31, 0.14);
+      --cyan: #00F0FF;
+      --cyan-dim: rgba(0, 240, 255, 0.12);
+      --text: #F2F4F7;
+      --muted: #8B949E;
+      --success: #22C55E;
+      --radius: 6px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 32px 32px;
+      color: var(--text);
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 72px;
+    }
+
+    /* Top Status Bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0 24px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: var(--cyan);
+      border-radius: 50%;
+      margin-right: 8px;
+      box-shadow: 0 0 8px var(--cyan);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 14px;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12px;
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 4px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .nav-links a:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 36px 0 28px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 780px) {
+      .hero {
+        grid-template-columns: 1.25fr 0.95fr;
+        align-items: end;
+      }
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--orange);
+      background: var(--orange-dim);
+      border: 1px solid rgba(255, 95, 31, 0.35);
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 6vw, 3.25rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    h1 span { color: var(--orange); }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 520px;
+    }
+
+    /* Countdown Box */
+    .countdown-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--cyan);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .countdown-label {
+      font-size: 11px;
+      color: var(--cyan);
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .cd-cell {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+
+    .cd-num {
+      font-size: clamp(1.35rem, 4vw, 1.85rem);
+      font-weight: 700;
+      color: var(--text);
+      display: block;
+    }
+
+    .cd-unit {
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+
+    /* Cash Gift Card */
+    .cash-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--orange);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin: 8px 0 28px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 700px) {
+      .cash-card {
+        grid-template-columns: 1fr auto;
+        align-items: center;
+      }
+    }
+
+    .cash-title {
+      font-size: 12px;
+      color: var(--orange);
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .cash-desc {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .bank-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      border-radius: 4px;
+    }
+
+    .bank-field small {
+      display: block;
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    .bank-field strong {
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .bank-field .acct-num {
+      color: var(--cyan);
+      font-size: 16px;
+      letter-spacing: 0.06em;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: #121416;
+    }
+
+    .btn-primary:hover {
+      background: #ff7740;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .btn-claimed {
+      background: rgba(34, 197, 94, 0.12);
+      border-color: rgba(34, 197, 94, 0.4);
+      color: var(--success);
+      cursor: default;
+    }
+
+    /* Birthday Notes Time Capsule */
+    .vault {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--cyan);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      margin-bottom: 44px;
+    }
+
+    .vault-header {
+      margin-bottom: 20px;
+    }
+
+    .vault-header .tag {
+      color: var(--cyan);
+      background: var(--cyan-dim);
+      border-color: rgba(0, 240, 255, 0.35);
+    }
+
+    .vault-header h2 {
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+
+    .vault-header p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      padding: 12px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      border-color: var(--cyan);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .form-status {
+      margin-top: 12px;
+      font-size: 12px;
+      display: none;
+      padding: 10px 12px;
+      border-radius: 4px;
+    }
+
+    .form-status.ok {
+      display: block;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: var(--success);
+    }
+
+    .form-status.err {
+      display: block;
+      background: rgba(255, 95, 31, 0.12);
+      border: 1px solid rgba(255, 95, 31, 0.45);
+      color: var(--orange);
+    }
+
+    /* Section Header & Filter Bar */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .section-head h2 {
+      font-size: 20px;
+      letter-spacing: -0.01em;
+    }
+
+    .section-head span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+      scrollbar-width: none;
+    }
+
+    .filters::-webkit-scrollbar { display: none; }
+
+    .filter-btn {
+      white-space: nowrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 13px;
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .filter-btn.active {
+      background: var(--orange-dim);
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+
+    /* Wishlist Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 960px) {
+      .grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .card:hover {
+      border-color: #3D4552;
+    }
+
+    .card.dream {
+      border-color: rgba(255, 95, 31, 0.45);
+      background: linear-gradient(180deg, rgba(255, 95, 31, 0.06) 0%, var(--surface) 60%);
+    }
+
+    .card.is-claimed {
+      opacity: 0.72;
+      border-color: rgba(34, 197, 94, 0.35);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .item-id {
+      font-size: 11px;
+      color: var(--cyan);
+    }
+
+    .cat-pill {
+      font-size: 10px;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 3px;
+      text-transform: uppercase;
+    }
+
+    .card.dream .cat-pill {
+      color: var(--orange);
+      border-color: rgba(255, 95, 31, 0.45);
+      background: var(--orange-dim);
+    }
+
+    .card h3 {
+      font-size: 17px;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .tier-note {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Claim Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 12, 14, 0.82);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--orange);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 440px;
+      padding: 22px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .close-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      width: 30px;
+      height: 30px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .modal-item-name {
+      color: var(--cyan);
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .checkbox-row input { accent-color: var(--orange); }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Bar -->
+    <header class="topbar mono">
+      <div><span class="status-dot"></span>SYS // DML_BDAY_PROTOCOL_2027</div>
+      <nav class="nav-links">
+        <a href="#cash-gift">CASH GIFT</a>
+        <a href="#notes-vault">DROP A NOTE</a>
+        <a href="#wishlist">WISHLIST</a>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="tag mono">// JAN 01 // LEVEL UP</div>
+        <h1>DML’s Birthday <span>Wishlist</span>.</h1>
+        <p class="hero-sub">
+          From dream-tier upgrades to everyday court &amp; workbench gear. Seal a birthday note in the vault for Jan 1, send a cash gift, or claim an item below.
+        </p>
+      </div>
+
+      <div class="countdown-box">
+        <div class="countdown-label mono" id="cd-label">// T-MINUS TO JANUARY 1, 2027 (WAT)</div>
+        <div class="countdown-grid mono" id="countdown">
+          <div class="cd-cell"><span class="cd-num" id="cd-days">--</span><span class="cd-unit">DAYS</span></div>
+          <div class="cd-cell"><span class="cd-num" id="cd-hours">--</span><span class="cd-unit">HRS</span></div>
+          <div class="cd-cell"><span class="cd-num" id="cd-mins">--</span><span class="cd-unit">MIN</span></div>
+          <div class="cd-cell"><span class="cd-num" id="cd-secs">--</span><span class="cd-unit">SEC</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cash Gift / Account Details Card -->
+    <section class="cash-card" id="cash-gift">
+      <div>
+        <div class="cash-title mono">// DIRECT_FUND_TRANSFER // CASH GIFT</div>
+        <p class="cash-desc">
+          Don’t want to stress about shipping, sizes, or picking an item? Fund the MacBook / gear jar directly.
+        </p>
+        <div class="bank-details mono">
+          <div class="bank-field">
+            <small>BANK</small>
+            <strong id="bank-name">---</strong>
+          </div>
+          <div class="bank-field">
+            <small>ACCOUNT NUMBER</small>
+            <strong class="acct-num" id="acct-number">---</strong>
+          </div>
+          <div class="bank-field">
+            <small>ACCOUNT NAME</small>
+            <strong id="acct-name">---</strong>
+          </div>
+        </div>
+      </div>
+      <div>
+        <button class="btn btn-primary" id="copy-acct-btn" type="button">COPY ACCOUNT NO.</button>
+      </div>
+    </section>
+
+    <!-- Birthday Notes Time Capsule -->
+    <section class="vault" id="notes-vault">
+      <div class="vault-header">
+        <div class="tag mono">// TIME_CAPSULE // SEALED UNTIL JAN 01</div>
+        <h2>Drop a Birthday Note</h2>
+        <p>Write a message, wish, or roast. Everything goes straight into a sealed folder that I’m not opening until January 1.</p>
+      </div>
+
+      <form class="form-grid" id="note-form">
+        <div>
+          <label class="mono" for="note-name">YOUR NAME / ALIAS</label>
+          <input type="text" id="note-name" name="sender_name" placeholder="e.g. Ben, David, Anonymous..." required />
+        </div>
+        <div>
+          <label class="mono" for="note-message">YOUR MESSAGE</label>
+          <textarea id="note-message" name="message" placeholder="Drop your birthday wish here..." required></textarea>
+        </div>
+        <div>
+          <button class="btn btn-primary" type="submit" id="note-submit-btn">SEAL NOTE FOR JAN 1</button>
+        </div>
+        <div class="form-status mono" id="note-status"></div>
+      </form>
+    </section>
+
+    <!-- Wishlist Section -->
+    <section id="wishlist">
+      <div class="section-head">
+        <h2>Gear &amp; Gift Specs</h2>
+        <span class="mono" id="item-counter">LOADING...</span>
+      </div>
+
+      <div class="filters" id="filter-bar"></div>
+      <div class="grid" id="wishlist-grid"></div>
+    </section>
+
+    <footer class="mono">
+      BUILT BY DML // HOSTED ON GITHUB PAGES // JAN 01
+    </footer>
+  </div>
+
+  <!-- Claim Item Modal -->
+  <div class="modal-backdrop" id="claim-modal">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div class="mono" style="font-size:11px; color:var(--orange); margin-bottom:4px;">// CLAIM_PROTOCOL</div>
+          <h3 style="font-size:18px;">Lock In This Gift</h3>
+        </div>
+        <button class="close-btn mono" id="close-modal" type="button">&times;</button>
+      </div>
+
+      <div class="modal-item-name mono" id="modal-item-title">Item Name</div>
+
+      <form class="form-grid" id="claim-form">
+        <div>
+          <label class="mono" for="claimer-name">YOUR NAME</label>
+          <input type="text" id="claimer-name" placeholder="Who's got this one?" required />
+        </div>
+        <div>
+          <label class="mono" for="claimer-note">OPTIONAL NOTE (SIZE / COLOR / ETA)</label>
+          <input type="text" id="claimer-note" placeholder="e.g. Got you covered, arriving next week!" />
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="claimer-anon" />
+          <span>Keep my name a surprise (mark as Secret Gifter)</span>
+        </label>
+        <button class="btn btn-primary" type="submit" id="claim-submit-btn">CONFIRM CLAIM</button>
+        <div class="form-status mono" id="claim-status"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. EDIT YOUR DETAILS HERE (Takes 30 seconds on your phone)
+    // =========================================================================
+    const CONFIG = {
+      web3formsKey: "268efb27-b4ad-40bf-bd71-2ad17442a7f1", // Get free key at web3forms.com
+      bankName: "WEMA",                      // Replace with your bank
+      accountNumber: "0431416500",                           // Replace with your account number
+      accountName: "OLUWADEMILADE FAMINU",
+      birthdayISO: "2027-01-01T00:00:00+01:00"               // Jan 1, 2027 (WAT)
+    };
+
+    // =========================================================================
+    // 2. WISHLIST ITEMS (Flip claimed: true if you want to lock an item globally)
+    // =========================================================================
+    const ITEMS = [
+      // DREAM TIER
+      {
+        id: "01",
+        category: "DREAM TIER",
+        title: "14-inch MacBook Pro (32GB RAM / 1TB SSD)",
+        desc: "The ultimate mobile workstation for 4K DaVinci Resolve timelines, CAD assemblies, and code.",
+        tier: "Dream Tier",
+        dream: true,
+        claimed: false
+      },
+
+      // CREATOR & AUDIO
+      {
+        id: "02",
+        category: "CREATOR & AUDIO",
+        title: "Wireless Mic System (DJI Mic 3 or RØDE Wireless PRO)",
+        desc: "Dual-transmitter wireless lav kit with 32-bit float internal backup recording and charging case.",
+        tier: "Pro Audio",
+        claimed: false
+      },
+      {
+        id: "03",
+        category: "CREATOR & AUDIO",
+        title: "DJI Osmo Pocket 3 (Creator Combo)",
+        desc: "Pocket 1-inch sensor gimbal camera for crisp reels and b-roll (or Sony ZV-E10 II / FX30).",
+        tier: "Dream Camera",
+        claimed: false
+      },
+      {
+        id: "04",
+        category: "CREATOR & AUDIO",
+        title: "Pro RGB / Bi-Color Video Lighting",
+        desc: "Aputure MC Pro or Amaran Ace 25c for run-and-gun color accents, or Amaran 60x S / 100d S for desk shoots.",
+        tier: "Lighting",
+        claimed: false
+      },
+      {
+        id: "05",
+        category: "CREATOR & AUDIO",
+        title: "ANC Wireless Earbuds",
+        desc: "AirPods Pro, Sony WF-1000XM5, Soundcore Liberty 4 Pro, or Soundcore R50i NC (Blue).",
+        tier: "Audio",
+        claimed: false
+      },
+      {
+        id: "06",
+        category: "CREATOR & AUDIO",
+        title: "Studio Headphones or Wired IEMs",
+        desc: "Audio-Technica ATH-M50x or audiophile IEMs (Truthear Hexa / Moondrop Aria 2) for clean editing & sound design.",
+        tier: "Monitoring",
+        claimed: false
+      },
+      {
+        id: "07",
+        category: "CREATOR & AUDIO",
+        title: "Samsung T7 Shield 2TB Portable SSD",
+        desc: "Rugged, high-speed external SSD for editing directly off drive and backing up raw footage.",
+        tier: "Storage",
+        claimed: false
+      },
+      {
+        id: "08",
+        category: "CREATOR & AUDIO",
+        title: "Travel Tripod, Clip-On Variable ND & DAC Adapter",
+        desc: "Carbon fiber tripod (Ulanzi Zero Y), variable ND filter for outdoor shoots, and Lightning/USB-C 3.5mm adapter.",
+        tier: "Rig Essentials",
+        claimed: false
+      },
+
+      // VOLLEYBALL
+      {
+        id: "09",
+        category: "VOLLEYBALL",
+        title: "Volleyball Gear Duffel Bag",
+        desc: "Spacious sports duffel with ventilated shoe & dry-wet separation (Nike Brasilia or sleek black/spider duffel).",
+        tier: "Court Carry",
+        claimed: false
+      },
+      {
+        id: "10",
+        category: "VOLLEYBALL",
+        title: "Official / Outdoor Volleyball",
+        desc: "Mikasa V200W match ball, or durable outdoor-ready composite Mikasa V300W / BV550C.",
+        tier: "Match Gear",
+        claimed: false
+      },
+      {
+        id: "11",
+        category: "VOLLEYBALL",
+        title: "Outdoor Basketball Shoes (EU Size 45)",
+        desc: "High-traction, thick-outsole picks for outdoor courts: Nike KD 18, Jordan Luka .77, or New Balance TWO WXY V5.",
+        tier: "Footwear // 45",
+        claimed: false
+      },
+      {
+        id: "12",
+        category: "VOLLEYBALL",
+        title: "Volleyball Jersey Kits",
+        desc: "Matching jersey & shorts sets — pro national team kits (Japan/Brazil) or clean custom-numbered sets.",
+        tier: "Apparel",
+        claimed: false
+      },
+      {
+        id: "13",
+        category: "VOLLEYBALL",
+        title: "Court & Conditioning Extras",
+        desc: "Weighted/speed jump rope for vertical jump training, wrist support wraps, and a V200W keychain.",
+        tier: "Training",
+        claimed: false
+      },
+
+      // ENGINEERING & DESK
+      {
+        id: "14",
+        category: "ENGINEERING",
+        title: "Precision Electric Screwdriver Kit",
+        desc: "Motorized driver set like HOTO / Fanttik E1 Max, or a 46-in-1 / 115-in-1 magnetic precision repair kit.",
+        tier: "Workbench",
+        claimed: false
+      },
+      {
+        id: "15",
+        category: "ENGINEERING",
+        title: "USB-C Portable Soldering Iron",
+        desc: "Pinecil V2 or TS101 — runs off a PD power bank for untethered electronics prototyping.",
+        tier: "Hardware",
+        claimed: false
+      },
+      {
+        id: "16",
+        category: "ENGINEERING",
+        title: "Digital Vernier Caliper (150mm Stainless)",
+        desc: "For dialing in exact tolerances on physical enclosures and 3D-printed parts.",
+        tier: "Precision",
+        claimed: false
+      },
+      {
+        id: "17",
+        category: "ENGINEERING",
+        title: "Drafting & Desk Kit",
+        desc: "Pentel GraphGear 1000 mechanical pencil, heavyweight A3 sketchpad, black mesh pencil case & spinning pens.",
+        tier: "Analog Desk",
+        claimed: false
+      },
+
+      // STYLE & COLLECTIBLES
+      {
+        id: "18",
+        category: "STYLE & DESK",
+        title: "Vintage Steel Watch & Eyewear",
+        desc: "Silvery shell-blue dial steel watch, retro small-frame sunglasses set, or photochromic black-to-gray glasses.",
+        tier: "Accessories",
+        claimed: false
+      },
+      {
+        id: "19",
+        category: "STYLE & DESK",
+        title: "Crossbody Bag, Y2K Belt & Embroidered Tie",
+        desc: "Structured black PU crossbody bag, 120cm hollow-buckle punk belt, and vintage embroidered woven tie.",
+        tier: "Apparel",
+        claimed: false
+      },
+      {
+        id: "20",
+        category: "STYLE & DESK",
+        title: "Layered Necklaces & Silver Rings",
+        desc: "Y2K star/stone beaded necklaces, retro cross/star pendant, and antique silver star statement rings.",
+        tier: "Jewelry",
+        claimed: false
+      },
+      {
+        id: "21",
+        category: "STYLE & DESK",
+        title: "Refillable Travel Fragrance Atomizer",
+        desc: "Sleek pocket-sized atomizer for carrying signature scents in a laptop or sports bag.",
+        tier: "Everyday Carry",
+        claimed: false
+      },
+      {
+        id: "22",
+        category: "STYLE & DESK",
+        title: "3D Metal Puzzles & Desk Fidgets",
+        desc: "F-16 Fighter Jet & RAH-66 Helicopter metal models, Ace of Spades keychain, magnetic speedcube, vintage blue stickers.",
+        tier: "Collectibles",
+        claimed: false
+      }
+    ];
+
+    // =========================================================================
+    // 3. APP LOGIC (No need to edit below this line)
+    // =========================================================================
+    document.getElementById("bank-name").textContent = CONFIG.bankName;
+    document.getElementById("acct-number").textContent = CONFIG.accountNumber;
+    document.getElementById("acct-name").textContent = CONFIG.accountName;
+
+    // Copy Account Number
+    const copyBtn = document.getElementById("copy-acct-btn");
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(CONFIG.accountNumber);
+        copyBtn.textContent = "COPIED TO CLIPBOARD ✓";
+        copyBtn.style.background = "var(--cyan)";
+        setTimeout(() => {
+          copyBtn.textContent = "COPY ACCOUNT NO.";
+          copyBtn.style.background = "";
+        }, 2200);
+      } catch {
+        prompt("Copy account number:", CONFIG.accountNumber);
+      }
+    });
+
+    // Live Countdown
+    function updateCountdown() {
+      const target = new Date(CONFIG.birthdayISO).getTime();
+      const diff = target - Date.now();
+      if (diff <= 0) {
+        document.getElementById("cd-label").textContent = "// STATUS: LEVEL UNLOCKED";
+        document.getElementById("countdown").innerHTML =
+          `<div style="grid-column:1/-1; text-align:center; padding:12px; color:var(--orange); font-weight:700;">HAPPY BIRTHDAY DML! 🎉</div>`;
+        return;
+      }
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      document.getElementById("cd-days").textContent = String(d).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = String(h).padStart(2, "0");
+      document.getElementById("cd-mins").textContent = String(m).padStart(2, "0");
+      document.getElementById("cd-secs").textContent = String(s).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Local Claim State
+    const STORAGE_KEY = "dml_wishlist_claimed_ids";
+    const getLocalClaims = () => JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    const saveLocalClaim = (id) => {
+      const list = getLocalClaims();
+      if (!list.includes(id)) {
+        list.push(id);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      }
+    };
+
+    // Category Filters & Rendering
+    const categories = ["ALL", ...new Set(ITEMS.map(i => i.category))];
+    let activeCategory = "ALL";
+
+    function renderFilters() {
+      const bar = document.getElementById("filter-bar");
+      bar.innerHTML = categories.map(cat => {
+        const count = cat === "ALL" ? ITEMS.length : ITEMS.filter(i => i.category === cat).length;
+        return `<button class="filter-btn ${cat === activeCategory ? "active" : ""}" data-cat="${cat}">${cat} [${count}]</button>`;
+      }).join("");
+
+      bar.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          renderFilters();
+          renderGrid();
+        });
+      });
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("wishlist-grid");
+      const localClaims = getLocalClaims();
+      const visible = activeCategory === "ALL"
+        ? ITEMS
+        : ITEMS.filter(i => i.category === activeCategory);
+
+      document.getElementById("item-counter").textContent = `SHOWING ${visible.length} OF ${ITEMS.length} ITEMS`;
+
+      grid.innerHTML = visible.map(item => {
+        const claimedByMe = localClaims.includes(item.id);
+        const isClaimed = item.claimed || claimedByMe;
+        return `
+          <article class="card ${item.dream ? "dream" : ""} ${isClaimed ? "is-claimed" : ""}">
+            <div>
+              <div class="card-top mono">
+                <span class="item-id">// ${item.id}</span>
+                <span class="cat-pill">${item.category}</span>
+              </div>
+              <h3>${item.title}</h3>
+              <p>${item.desc}</p>
+            </div>
+            <div class="card-foot">
+              <span class="tier-note mono">${item.tier}</span>
+              ${isClaimed
+                ? `<button class="btn btn-claimed" disabled>${claimedByMe ? "CLAIMED BY YOU ✓" : "CLAIMED ✓"}</button>`
+                : `<button class="btn btn-outline claim-trigger" data-id="${item.id}" type="button">CLAIM ITEM</button>`
+              }
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".claim-trigger").forEach(btn => {
+        btn.addEventListener("click", () => openClaimModal(btn.dataset.id));
+      });
+    }
+
+    // Claim Modal Logic
+    const modal = document.getElementById("claim-modal");
+    const claimForm = document.getElementById("claim-form");
+    const claimStatus = document.getElementById("claim-status");
+    let currentClaimItem = null;
+
+    function openClaimModal(id) {
+      currentClaimItem = ITEMS.find(i => i.id === id);
+      if (!currentClaimItem) return;
+      document.getElementById("modal-item-title").textContent = `// ${currentClaimItem.id} — ${currentClaimItem.title}`;
+      claimForm.reset();
+      claimStatus.className = "form-status mono";
+      claimStatus.textContent = "";
+      modal.classList.add("open");
+    }
+
+    document.getElementById("close-modal").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+
+    async function sendToWeb3Forms(payload) {
+      if (!CONFIG.web3formsKey || CONFIG.web3formsKey.includes("PASTE_YOUR")) {
+        throw new Error("Add your Web3Forms Access Key in CONFIG first.");
+      }
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ access_key: CONFIG.web3formsKey, ...payload })
+      });
+      const data = await res.json();
+      if (!data.success) throw new Error(data.message || "Submission failed.");
+      return data;
+    }
+
+    claimForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentClaimItem) return;
+      const submitBtn = document.getElementById("claim-submit-btn");
+      const rawName = document.getElementById("claimer-name").value.trim();
+      const isAnon = document.getElementById("claimer-anon").checked;
+      const note = document.getElementById("claimer-note").value.trim();
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "LOCKING IN...";
+
+      try {
+        await sendToWeb3Forms({
+          subject: `[DML-GIFT-CLAIM] ${currentClaimItem.title}`,
+          from_name: isAnon ? "Secret Birthday Gifter" : rawName,
+          item_id: currentClaimItem.id,
+          item_title: currentClaimItem.title,
+          gifter_name: isAnon ? `Anonymous (entered: ${rawName})` : rawName,
+          note: note || "No extra note"
+        });
+        saveLocalClaim(currentClaimItem.id);
+        renderGrid();
+        claimStatus.className = "form-status mono ok";
+        claimStatus.textContent = "GIFT CLAIMED ✓ — THANK YOU SO MUCH!";
+        setTimeout(() => modal.classList.remove("open"), 1400);
+      } catch (err) {
+        claimStatus.className = "form-status mono err";
+        claimStatus.textContent = `ERROR: ${err.message}`;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "CONFIRM CLAIM";
+      }
+    });
+
+    // Birthday Note Form Logic
+    const noteForm = document.getElementById("note-form");
+    const noteStatus = document.getElementById("note-status");
+
+    noteForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("note-submit-btn");
+      const sender = document.getElementById("note-name").value.trim();
+      const message = document.getElementById("note-message").value.trim();
+
+      btn.disabled = true;
+      btn.textContent = "SEALING CAPSULE...";
+
+      try {
+        await sendToWeb3Forms({
+          subject: `[DML-BDAY-NOTE] New note from ${sender}`,
+          from_name: sender,
+          birthday_note: message
+        });
+        noteForm.reset();
+        noteStatus.className = "form-status mono ok";
+        noteStatus.textContent = "CAPSULE SEALED ✓ — LOCKED IN THE VAULT FOR JAN 1.";
+      } catch (err) {
+        noteStatus.className = "form-status mono err";
+        noteStatus.textContent = `ERROR: ${err.message}`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "SEAL NOTE FOR JAN 1";
+      }
+    });
+
+    renderFilters();
+    renderGrid();
+  </script>
+</body>
+</html>
